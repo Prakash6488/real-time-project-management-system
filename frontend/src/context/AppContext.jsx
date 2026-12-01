@@ -94,10 +94,13 @@ export function AppProvider({ children }) {
     });
 
     socket.on("taskCreated", function (task) {
-      setTasks(function (oldTasks) {
-        return [task, ...oldTasks];
-      });
-    });
+  setTasks(function (oldTasks) {
+    if (oldTasks.some(item => item._id === task._id)) {
+      return oldTasks;
+    }
+    return [task, ...oldTasks];
+  });
+});
 
     socket.on("taskUpdated", function (task) {
       setTasks(function (oldTasks) {
@@ -229,18 +232,25 @@ export function AppProvider({ children }) {
     }
   }
 
-  async function addTask(task) {
-    try {
-      const newTask = await request("/tasks", {
-        method: "POST",
-        body: JSON.stringify(task),
-      });
-      setTasks([newTask, ...tasks]);
-      setNotice("Task created.");
-    } catch (error) {
-      setNotice(error.message);
-    }
+ async function addTask(task) {
+  try {
+    const newTask = await request("/tasks", {
+      method: "POST",
+      body: JSON.stringify(task),
+    });
+
+    setTasks(function (oldTasks) {
+      if (oldTasks.some(item => item._id === newTask._id)) {
+        return oldTasks;
+      }
+      return [newTask, ...oldTasks];
+    });
+
+    setNotice("Task created.");
+  } catch (error) {
+    setNotice(error.message);
   }
+}
 
   async function updateTask(task) {
     try {
