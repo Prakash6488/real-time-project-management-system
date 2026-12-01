@@ -1,0 +1,65 @@
+TASKFLOW PROJECT START KARNE KA TARIKA
+
+Is project mein do alag folders hain:
+1. backend
+2. frontend
+
+Pehle ye install hona chahiye:
+- Node.js LTS
+- MongoDB Community Server ya MongoDB Atlas account
+- VS Code
+
+STEP 1 - BACKEND START KARO
+
+1. VS Code mein TaskFlow_Full_Stack folder open karo.
+2. Terminal open karo.
+3. Ye command likho:
+
+   cd backend
+
+4. Ye command:
+
+   npm install
+
+5. backend folder mein .env.example file ki copy banao.
+6. Copy ka naam .env rakho.
+7. Ab .env mein MONGO_URI aur JWT_SECRET check karo.
+8. Terminal mein:
+
+   npm run dev
+
+Terminal mein "MongoDB connected" aur "Server running on port 5000" aana chahiye.
+
+STEP 2 - FRONTEND START KARO
+
+1. VS Code mein doosra terminal kholo.
+2. Ye command likho:
+
+   cd frontend
+
+3. Ye command:
+
+   npm install
+
+4. frontend folder mein .env.example ki copy banao.
+5. Copy ka naam .env rakho.
+6. Terminal mein:
+
+   npm run dev
+
+7. Browser mein http://localhost:5173 open karo.
+
+STEP 3 - ACCOUNT BANAO
+
+1. Register page par jao.
+2. Apna naam, email aur password likho.
+3. Account create karo.
+4. Project create karo.
+5. Project ke andar task create karo.
+6. Task ka status change karo.
+
+IMPORTANT
+
+Backend terminal aur frontend terminal dono chalte rehne chahiye.
+Agar MongoDB start nahi hai, backend database se connect nahi hoga.
+.env file GitHub par upload mat karna.
