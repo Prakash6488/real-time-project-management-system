@@ -18,7 +18,13 @@ dotenv.config();
 const app = express();
 const server = http.createServer(app);
 
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(cors({
+  origin: [
+    "https://real-time-project-management-system-black.vercel.app",
+    "https://real-time-project-management-system-seven.vercel.app"
+  ],
+  credentials: true
+}));
 app.use(express.json());
 
 app.get("/", (req, res) => {
@@ -32,7 +38,14 @@ app.use("/api/activities", protect, activityRoutes);
 app.use("/api/team", protect, teamRoutes);
 
 const io = new Server(server, {
-  cors: { origin: process.env.CLIENT_URL, methods: ["GET", "POST"] }
+  cors: {
+    origin: [
+      "https://real-time-project-management-system-black.vercel.app",
+      "https://real-time-project-management-system-seven.vercel.app"
+    ],
+    methods: ["GET", "POST"],
+    credentials: true
+  }
 });
 
 global.io = io;
